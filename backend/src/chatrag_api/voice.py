@@ -54,6 +54,28 @@ MAGPIE_VOICES: dict[str, str] = {
     "es-ES.Female-1": "Magpie-Multilingual.ES-US.Sofia",
     "es-ES.Male-1": "Magpie-Multilingual.ES-US.Diego",
 }
+_VOICE_DISPLAY: dict[str, tuple[str, str]] = {
+    "es-419.Female-1": ("Isabela (Magpie, stock)", "es-419"),
+    "es-ES.Female-1": ("Sofia (Magpie, stock)", "es-ES"),
+    "es-ES.Male-1": ("Diego (Magpie, stock)", "es-ES"),
+}
+
+
+def configure_voice_catalog() -> None:
+    """Declara en `tribu_voice` el catálogo stock de ChatRAG (#482 del SDK, v1.2.0): exactamente
+    las voces de `MAGPIE_VOICES`, para que `VoiceBrand` no acepte una voz que luego no se puede
+    sintetizar. Idempotente (mismo catálogo → no-op); el SDK lo deja inmutable."""
+
+    from tribu_voice import configure_stock_catalog
+
+    configure_stock_catalog(
+        {"voice_id": vid, "display_name": _VOICE_DISPLAY[vid][0], "locale": _VOICE_DISPLAY[vid][1]}
+        for vid in MAGPIE_VOICES
+    )
+
+
+configure_voice_catalog()
+
 TTS_LANGUAGE = "es-US"
 TTS_SAMPLE_RATE_HZ = 22_050
 ASR_LANGUAGE = "es-US"
@@ -238,9 +260,10 @@ class TribuVoiceService:  # pragma: no cover - requiere el NIM Riva real
     def _ensure_http(self) -> TribuHttpClient:
         if self._http is None:
             from tribu_http.client import TribuHttpClient
-            from tribu_http.egress import EgressAllowlist
 
-            self._http = TribuHttpClient(EgressAllowlist(allowed_hosts=self._allowed_hosts))
+            from chatrag_api.config import nim_egress_allowlist
+
+            self._http = TribuHttpClient(nim_egress_allowlist(self._allowed_hosts))
         return self._http
 
     async def _build_face_from_theme(self) -> AgentFace:

@@ -317,13 +317,14 @@ async def tribu_rag_retriever(
 
     from pymilvus import AsyncMilvusClient  # type: ignore[import-untyped]  # sin py.typed
     from tribu_http.client import TribuHttpClient
-    from tribu_http.egress import EgressAllowlist
     from tribu_rag.embeddings import verify_dimension_guard
     from tribu_rag.milvus_store import MilvusVectorStore
     from tribu_rag.nim_client import NimEmbeddingProvider
     from tribu_rag.rerank_client import NimRerankClient
 
-    http = TribuHttpClient(EgressAllowlist(allowed_hosts=allowed_hosts))
+    from chatrag_api.config import nim_egress_allowlist
+
+    http = TribuHttpClient(nim_egress_allowlist(allowed_hosts))
     # input_type="query": el NIM de embeddings es asimétrico (verificado en ingesta_corpus.py
     # del SDK real) — "passage" es para indexar, "query" para buscar; sin el correcto, 400.
     embed_provider = NimEmbeddingProvider(
@@ -387,13 +388,14 @@ class _TribuNimChatGenerator:  # pragma: no cover - requiere el NIM de chat on-p
         timeout_seconds: float,
     ) -> None:
         from tribu_http.client import TribuHttpClient
-        from tribu_http.egress import EgressAllowlist
+
+        from chatrag_api.config import nim_egress_allowlist
 
         self._url = f"{nim_chat_url.rstrip('/')}/v1/chat/completions"
         self._model = model
         # El default de TribuHttpClient (10 s) sirve para embed/rerank, no para generar texto.
         self._client = TribuHttpClient(
-            EgressAllowlist(allowed_hosts=allowed_hosts), timeout=timeout_seconds
+            nim_egress_allowlist(allowed_hosts), timeout=timeout_seconds
         )
 
     async def generate(self, question: str, citations: Sequence[Citation]) -> str:

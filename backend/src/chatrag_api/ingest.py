@@ -195,13 +195,14 @@ class TribuRagIngestor:  # pragma: no cover - requiere NIM + Milvus reales
 
         from pymilvus import AsyncMilvusClient  # type: ignore[import-untyped]  # sin py.typed
         from tribu_http.client import TribuHttpClient
-        from tribu_http.egress import EgressAllowlist
         from tribu_rag.milvus_store import MilvusVectorStore
         from tribu_rag.nim_client import NimEmbeddingProvider
 
+        from chatrag_api.config import nim_egress_allowlist
+
         # timeout=300s: una generación real de embeddings/chat en un NIM tarda más que una API
         # normal (mismo criterio que ingesta_corpus.py del SDK real).
-        http = TribuHttpClient(EgressAllowlist(allowed_hosts=self._allowed_hosts), timeout=300.0)
+        http = TribuHttpClient(nim_egress_allowlist(self._allowed_hosts), timeout=300.0)
         # input_type="passage": estamos INDEXANDO documentos (el NIM de embed es asimétrico;
         # la búsqueda usa "query", ver rag.py: tribu_rag_retriever).
         embedding_provider = NimEmbeddingProvider(

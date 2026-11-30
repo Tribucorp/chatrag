@@ -20,14 +20,13 @@ export type Theme = {
   voice_id: string;
 };
 
-// Catálogo stock real de tribu_voice (ver ~/repositorio/tribu-sdk/python/tribu-voice) — mismo
-// conjunto que valida `VoiceBrand.voice_id` en el backend. Un despliegue con su propio Riva
-// reemplaza este catálogo de ejemplo, no el campo `voice_id` en sí.
+// Catálogo stock que ChatRAG declara en tribu_voice (backend/voice.py, `MAGPIE_VOICES` +
+// `configure_voice_catalog`) — mismo conjunto que valida `VoiceBrand.voice_id`. Magpie solo
+// tiene español de América: todas suenan es-US.
 export const VOICE_STOCK_CATALOG: { id: string; label: string }[] = [
-  { id: "es-419.Female-1", label: "Español latam — mujer" },
-  { id: "es-ES.Female-1", label: "Español españa — mujer" },
-  { id: "es-ES.Male-1", label: "Español españa — hombre" },
-  { id: "en-US.Female-1", label: "Inglés EE.UU. — mujer" },
+  { id: "es-419.Female-1", label: "Isabela — mujer" },
+  { id: "es-ES.Female-1", label: "Sofia — mujer" },
+  { id: "es-ES.Male-1", label: "Diego — hombre" },
 ];
 
 export const DEFAULT_THEME: Theme = {

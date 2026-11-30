@@ -49,7 +49,7 @@ Verificado contra el SDK **v1.0.0** (tabla «Estado real por módulo» de su CLA
   (`src/components/chat-agent.tsx`) contra el BFF propio, sin voz cloud.
 - **Backend** (`backend/`): FastAPI (`chatrag-api`), Python ≥3.11, `uv` para dependencias.
   Consume los módulos `tribu-*` como **dependencias git fijadas a una tag del SDK** (ADR-0020 del
-  SDK; hoy `v1.0.0`, ver `backend/pyproject.toml`) — nunca PyPI, nunca vendorizado. El frontend
+  SDK; hoy `v1.2.0`, ver `backend/pyproject.toml`) — nunca PyPI, nunca vendorizado. El frontend
   consume `@tribu/auth` desde GitHub Packages (`.npmrc`).
 - Sin proveedores cloud de voz ni de LLM: todo corre on-prem contra NIM de NVIDIA.
 
@@ -68,6 +68,9 @@ npm run dev                    # http://localhost:3000 (o el siguiente puerto li
 
 # 3. Backend — el SDK es un repo privado: basta acceso a la organización (`gh auth setup-git`).
 #    tribu-audit y tribu-crypto tienen núcleo Rust: hace falta cargo.
+#    En macOS 27 (ld-27106) con el SDK v1.2.0 (pyo3 0.29), el strip de release deja los .so
+#    sin cargar ("mis-aligned LINKEDIT string pool"): instala con
+#    CARGO_PROFILE_RELEASE_STRIP=false uv sync. Linux (CI, imágenes) no se ve afectado.
 cd backend
 uv sync                        # instala tribu-* desde git (tag fijada en pyproject.toml, uv.lock)
 uv run uvicorn chatrag_api.app:create_app --factory --reload --port 8080
