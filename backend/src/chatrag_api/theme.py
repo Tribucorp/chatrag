@@ -55,8 +55,8 @@ class Theme(BaseModel):
     # `app_name` de arriba ya hace de nombre de marca (`VoiceBrand.brand_name`), no se duplica
     # aquí. `voice_id` DEBE estar en el catálogo stock real (`tribu_voice.stock_voice_ids()`);
     # si no lo está, `TribuVoiceService.mint_session()` falla-cerrado en vez de sintetizar con
-    # una voz inventada. El catálogo de ejemplo de tribu_voice (4 voces es/en) es el que valida
-    # hoy — un despliegue real con su propio Riva reemplaza ese catálogo, no este campo.
+    # una voz inventada. El catálogo lo declara ChatRAG (`voice.configure_voice_catalog`, las
+    # voces con equivalente Magpie real), no el de ejemplo del SDK.
     voice_id: str = "es-419.Female-1"
 
 

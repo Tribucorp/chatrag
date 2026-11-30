@@ -257,13 +257,13 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pymilvus", specifier = ">=2.5" },
-    { name = "tribu-audit", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-audit&tag=v1.0.0" },
-    { name = "tribu-crypto", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-crypto&tag=v1.0.0" },
-    { name = "tribu-guardrails", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-guardrails&tag=v1.0.0" },
-    { name = "tribu-http", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-http&tag=v1.0.0" },
-    { name = "tribu-licensing", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-licensing&tag=v1.0.0" },
-    { name = "tribu-rag", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-rag&tag=v1.0.0" },
-    { name = "tribu-voice", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-voice&tag=v1.0.0" },
+    { name = "tribu-audit", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-audit&tag=v1.2.0" },
+    { name = "tribu-crypto", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-crypto&tag=v1.2.0" },
+    { name = "tribu-guardrails", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-guardrails&tag=v1.2.0" },
+    { name = "tribu-http", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-http&tag=v1.2.0" },
+    { name = "tribu-licensing", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-licensing&tag=v1.2.0" },
+    { name = "tribu-rag", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-rag&tag=v1.2.0" },
+    { name = "tribu-voice", git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-voice&tag=v1.2.0" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
 
@@ -998,29 +998,39 @@ wheels = [
 [[package]]
 name = "tribu-audit"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-audit&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-audit&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
+
+[[package]]
+name = "tribu-confidence"
+version = "0.1.0"
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-confidence&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
+dependencies = [
+    { name = "pydantic" },
+]
 
 [[package]]
 name = "tribu-crypto"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-crypto&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-crypto&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 
 [[package]]
 name = "tribu-guardrails"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-guardrails&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-guardrails&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 dependencies = [
     { name = "asyncpg" },
     { name = "pydantic" },
     { name = "tribu-audit" },
+    { name = "tribu-confidence" },
     { name = "tribu-crypto" },
 ]
 
 [[package]]
 name = "tribu-http"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-http&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-http&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 dependencies = [
+    { name = "anyio" },
     { name = "httpx" },
     { name = "pydantic" },
     { name = "tenacity" },
@@ -1029,12 +1039,12 @@ dependencies = [
 [[package]]
 name = "tribu-licensing"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-licensing&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-licensing&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 
 [[package]]
 name = "tribu-rag"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-rag&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-rag&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 dependencies = [
     { name = "pydantic" },
     { name = "pymilvus" },
@@ -1045,7 +1055,7 @@ dependencies = [
 [[package]]
 name = "tribu-voice"
 version = "0.1.0"
-source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-voice&tag=v1.0.0#cc396264c3f1fa7405a520857f69efe49134847c" }
+source = { git = "https://github.com/Tribucorp/tribu-sdk?subdirectory=python%2Ftribu-voice&tag=v1.2.0#d0c4793c4ff7439e734b902a81c81ec4e18d25bf" }
 dependencies = [
     { name = "pydantic" },
 ]

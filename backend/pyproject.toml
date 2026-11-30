@@ -53,13 +53,13 @@ dev = [
 # lectura sobre Tribucorp/tribu-sdk (secret TRIBU_SDK_PAT, ver .github/workflows/ci.yml).
 # Al subir de release del SDK se cambia la `tag` en TODAS las lineas a la vez.
 [tool.uv.sources]
-tribu-http = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-http" }
-tribu-rag = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-rag" }
-tribu-audit = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-audit" }
-tribu-crypto = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-crypto" }
-tribu-guardrails = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-guardrails" }
-tribu-voice = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-voice" }
-tribu-licensing = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.0.0", subdirectory = "python/tribu-licensing" }
+tribu-http = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-http" }
+tribu-rag = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-rag" }
+tribu-audit = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-audit" }
+tribu-crypto = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-crypto" }
+tribu-guardrails = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-guardrails" }
+tribu-voice = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-voice" }
+tribu-licensing = { git = "https://github.com/Tribucorp/tribu-sdk", tag = "v1.2.0", subdirectory = "python/tribu-licensing" }
 
 [build-system]
 requires = ["hatchling"]

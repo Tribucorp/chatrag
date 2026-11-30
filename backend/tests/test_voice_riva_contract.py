@@ -127,13 +127,22 @@ async def test_speak_con_emocion_distinta_de_neutral_falla_cerrado():
     assert http.calls == []
 
 
-async def test_speak_con_voz_stock_sin_equivalente_magpie_falla_cerrado():
+async def test_voz_fuera_del_catalogo_de_chatrag_falla_cerrado_al_abrir_sesion():
+    # en-US.Female-1 estaba en el catálogo de EJEMPLO del SDK pero no tiene voz Magpie: desde
+    # v1.2.0 ChatRAG declara su propio catálogo (#482) y la sesión ni se abre.
     http = _FakeHttp([])
     svc = _service(http, voice_id="en-US.Female-1")
-    token = (await svc.mint_session()).token_id
     with pytest.raises(VoiceConfigError):
-        await svc.speak(token_id=token, text="hello", emotion="neutral")
+        await svc.mint_session()
     assert http.calls == []
+
+
+def test_catalogo_stock_es_exactamente_el_de_magpie():
+    from tribu_voice import stock_voice_ids
+
+    from chatrag_api.voice import MAGPIE_VOICES
+
+    assert stock_voice_ids() == frozenset(MAGPIE_VOICES)
 
 
 async def test_speak_error_del_nim_es_voice_backend_error():

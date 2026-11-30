@@ -17,10 +17,14 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from chatrag_api.secretos import ensure_secrets, secret_from_env_or_dir
+
+if TYPE_CHECKING:
+    from tribu_http.egress import EgressAllowlist
 
 DEFAULT_EMBED_DIM = 2048
 
@@ -216,7 +220,7 @@ class Settings(BaseModel):
 
 
 def _parse_public_keys(raw: str) -> dict[str, bytes]:
-    """"key_id:hex,key_id2:hex" -> {key_id: 32 bytes}. Falla al arrancar si está mal escrito."""
+    """ "key_id:hex,key_id2:hex" -> {key_id: 32 bytes}. Falla al arrancar si está mal escrito."""
 
     keys: dict[str, bytes] = {}
     for item in (part.strip() for part in raw.split(",")):
@@ -230,3 +234,15 @@ def _parse_public_keys(raw: str) -> dict[str, bytes]:
             )
         keys[key_id.strip()] = key
     return keys
+
+
+def nim_egress_allowlist(hosts: frozenset[str]) -> EgressAllowlist:
+    """Allowlist de egress hacia los NIM on-prem: `hosts` (`CHATRAG_EGRESS_HOSTS`) son hosts
+    INTERNOS que declara el operador — loopback, LAN o nombres de servicio de Docker — por
+    `http`. Es el modo appliance de tribu-http (#420): `trusted_internal_hosts`, no
+    `allowed_hosts`, que desde v1.2.0 depreca `http://` (#618). Fuera de esos hosts, nada sale;
+    los endpoints de metadata cloud siguen bloqueados aunque se declaren."""
+
+    from tribu_http.egress import EgressAllowlist
+
+    return EgressAllowlist(trusted_internal_hosts=hosts, require_https=True)

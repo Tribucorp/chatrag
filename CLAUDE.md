@@ -25,14 +25,17 @@ Tribu SDK** — su feedback define la DX del SDK.
   llega al navegador).
 - **Backend** (`backend/`): FastAPI (`chatrag-api`) que consume los módulos del SDK como
   **dependencias git fijadas a una tag** (ADR-0020 del SDK, `docs/CONSUMIR_EL_SDK.md`; hoy
-  **v1.0.0**, misma tag en todas las líneas de `[tool.uv.sources]`) — nunca vendorizar ni
-  copiar código del SDK. `registry.tribucorp.internal` **nunca existió**; no reintroducirlo.
+  **v1.2.0**, misma tag en todas las líneas de `[tool.uv.sources]`; `@tribu/auth` en la misma
+  versión) — nunca vendorizar ni copiar código del SDK. `registry.tribucorp.internal` **nunca existió**; no reintroducirlo.
   Estado real: tabla «Estado real por módulo» del CLAUDE.md del SDK (se actualiza en cada
   release) — no asumir que un módulo existe, o no, solo porque se documentó aquí antes:
   - `tribu-rag` — recuperación híbrida (dimensión **2048**, guard dinámico), pre-filtrado por
     tenant, Contextual Retrieval. **Integrado** (`rag.py`, `ingest.py`). No hay un
     `HybridRetriever` en el SDK: la composición embed → Milvus híbrido → rerank es del producto.
   - `tribu-http` — cliente único, **egress deny-by-default** hacia los NIM on-prem. **Integrado**.
+    `CHATRAG_EGRESS_HOSTS` se declara como `trusted_internal_hosts` (modo appliance, #420) con
+    `require_https=True` (`config.nim_egress_allowlist`): `http://` por `allowed_hosts` está
+    deprecado desde v1.2.0 (#618). No volver a `allowed_hosts` para los NIM.
   - `tribu-auth` — paquete **TypeScript** (`@tribu/auth` = `npm:@tribucorp/tribu-auth`, GitHub
     Packages, `.npmrc`). **Integrado en el frontend** (`src/lib/auth.ts`, `createTribuAuth`):
     login, organización + roles (`src/lib/acl.ts`, única tabla rol → ACL). El BFF
@@ -40,7 +43,7 @@ Tribu SDK** — su feedback define la DX del SDK.
     confía en ellas solo con el bearer de servicio (`current_user` en `app.py`). Pendiente: BD
     real (hoy memoryAdapter) y OIDC del ecosistema (no existe en el SDK). Cuentas demo solo con
     `CHATRAG_AUTH_DEMO_SEED=1`.
-  - `tribu-observability` — existe (Parcial en v1.0.0), **no integrado**; la traza de decisión
+  - `tribu-observability` — existe (Parcial en v1.2.0), **no integrado**; la traza de decisión
     la cubre `tribu-audit`.
   - `tribu-audit` — cadena WORM HMAC real vía PyO3. **Integrado** (`audit.py`): API confirmada
     leyendo el código fuente real del SDK en disco (`~/repositorio/tribu-sdk/python/`, no el
@@ -68,8 +71,9 @@ Tribu SDK** — su feedback define la DX del SDK.
     reconocimiento de voz es un cliente propio de ChatRAG, `RivaAsrClient`, que solo transcribe
     texto — ASR no es parte de `tribu-voice`). Contrato de red con el NIM Riva real **sin
     verificar** — no hay ninguna imagen NIM de Riva pineada en el SDK; ver docstring de
-    `voice.py`.
-  - `tribu-demo-kit` — existe (Parcial en v1.0.0, plantilla ARM64 sin verificar), no integrado.
+    `voice.py`. Catálogo de voces: lo declara ChatRAG (`voice.configure_voice_catalog`, #482 del SDK),
+    exactamente las voces de `MAGPIE_VOICES`; nunca el catálogo de ejemplo del SDK.
+  - `tribu-demo-kit` — existe (Parcial en v1.2.0, plantilla ARM64 sin verificar), no integrado.
   - `tribu-licensing` — **Integrado** (`licencia.py`) como puerta de licencia por host de la
     imagen que se entrega a terceros (`deploy/Dockerfile.backend.protegido`). API confirmada
     leyendo la tag v1.0.0 del SDK en disco: `verify_envelope` (formato `chatrag-license/v1`,
