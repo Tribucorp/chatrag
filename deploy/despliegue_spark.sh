@@ -13,18 +13,19 @@
 #       # YA sirve (spark-69f8) — ver deploy/docker-compose.chatrag-spark-compartido.yml.
 #       # Sin pull de NIM (fase 4 verifica que respondan) ni ingesta (fase 6, salvo REINDEXAR=1).
 #
-# Requisitos en el Mac: alias SSH "chatrag-spark" en ~/.ssh/config (o SPARK_HOST=usuario@host),
+# Requisitos en el Mac: SPARK_HOST con el host del Spark (o un alias de ~/.ssh/config),
 # deploy/.env.chatrag-spark rellenado, y ~/repositorio/tribu-sdk clonado localmente (fuente
 # real de los wheels tribu-*, ver fase 2).
 set -euo pipefail
 
 PERFIL="${SPARK_PERFIL:-completo}"
 case "$PERFIL" in
-  completo)   SPARK_DEFAULT=spark-da29.taild09659.ts.net; COMPOSE_FILE=docker-compose.chatrag-spark.yml ;;
-  compartido) SPARK_DEFAULT=spark-69f8.taild09659.ts.net; COMPOSE_FILE=docker-compose.chatrag-spark-compartido.yml ;;
+  completo)   COMPOSE_FILE=docker-compose.chatrag-spark.yml ;;
+  compartido) COMPOSE_FILE=docker-compose.chatrag-spark-compartido.yml ;;
   *) printf 'SPARK_PERFIL desconocido: %s (completo|compartido)\n' "$PERFIL" >&2; exit 1 ;;
 esac
-SPARK="${SPARK_HOST:-$SPARK_DEFAULT}"
+# El host de la tailnet no se versiona (repo público): se pasa en SPARK_HOST o como alias de ~/.ssh/config.
+SPARK="${SPARK_HOST:?define SPARK_HOST con el host del Spark en la tailnet o un alias de ~/.ssh/config}"
 SPARK_SSH="${SPARK_SSH_USER:-administrador}@${SPARK}"
 SPARK_KEY="${SPARK_SSH_KEY:-$HOME/.ssh/id_ed25519}"
 # Config de ssh alternativa (p. ej. /dev/null si ~/.ssh/config tiene un error que hace fallar
