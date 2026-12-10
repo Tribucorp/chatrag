@@ -205,9 +205,10 @@ citado). `NEXT_PUBLIC_SHOW_CITATIONS=0` oculta la lista y las marcas solo en la 
   ingesta (el corpus ya está en ese Milvus; `REINDEXAR=1` la fuerza).
 
 ```bash
+export SPARK_HOST=<host del Spark en la tailnet>   # no se versiona
 SPARK_PERFIL=compartido bash deploy/despliegue_spark.sh 5    # build + up (la fase 2 solo si cambia la tag del SDK)
 SPARK_PERFIL=compartido bash deploy/despliegue_spark.sh 7    # humo: /health, /login y una consulta citada
-ssh -N -L 3001:localhost:3000 administrador@spark-69f8.taild09659.ts.net   # → http://localhost:3001
+ssh -N -L 3001:localhost:3000 "administrador@$SPARK_HOST"   # → http://localhost:3001
 ```
 
 ## Documentación de negocio
