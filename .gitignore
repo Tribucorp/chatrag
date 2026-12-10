@@ -29,3 +29,7 @@ __pycache__/
 # dos. Los .example sí se versionan.
 /deploy/.env.chatrag-spark
 /deploy/wheels/
+
+# Configuración MCP local de cada desarrollador (hosts, rutas y usuarios de su máquina):
+# nunca se versiona.
+.mcp.json
