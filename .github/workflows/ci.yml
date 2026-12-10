@@ -4,6 +4,19 @@ on:
     branches: [main]
   pull_request:
 jobs:
+  sin-config-local:
+    # La configuración MCP local (.mcp.json) describe la máquina de quien la escribe; en un repo
+    # público no puede entrar.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if git ls-files | grep -E '(^|/)\.mcp\.json$'; then
+            echo "::error::.mcp.json versionado: es configuración local y no se publica"
+            exit 1
+          fi
   frontend:
     runs-on: ubuntu-latest
     # @tribu/auth = npm:@tribucorp/tribu-auth (GitHub Packages, privado de la organización —
